@@ -1,0 +1,17 @@
+services:
+  ludica-watcher:
+    build: .
+    container_name: ludica-watcher
+    environment:
+      # Ludica login information
+      LUDICA_MAIL: ""
+      LUDICA_PASS: ""
+
+      # Pushmark setup
+      PUSHMARK_WEBHOOK: ""
+
+      # Optional: check interval in seconds
+      WATCH_INTERVAL: "1800"
+    volumes:
+      - ./known_trainings.json:/app/known_trainings.json
+    restart: unless-stopped
